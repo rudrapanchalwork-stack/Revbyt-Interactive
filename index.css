@@ -1,0 +1,166 @@
+:root {
+    --bg-color: #030303;
+    --text-color: #e0e0e0;
+    --accent: #ff3366; /* Glitch accent */
+    --accent2: #00ffff; /* Glitch accent 2 */
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-mono);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem;
+    pointer-events: none; /* Let clicks pass through */
+}
+
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    letter-spacing: 2.5px;
+    opacity: 0.8;
+}
+
+.blink {
+    animation: blinker 1s steps(2, start) infinite;
+}
+
+@keyframes blinker {
+    to { visibility: hidden; }
+}
+
+.controls-container {
+    text-align: center;
+    pointer-events: auto; /* Re-enable clicks for controls */
+    max-width: 650px;
+    margin: 0 auto;
+    background: rgba(3, 3, 3, 0.4); 
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 4rem;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 4px;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.controls-container.fade-out {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+.glitch {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    color: var(--text-color);
+}
+
+/* Pseudo glitch effect */
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+.glitch::before {
+    left: 3px;
+    text-shadow: -2px 0 var(--accent);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -3px;
+    text-shadow: -2px 0 var(--accent2);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 80px, 0); }
+    20% { clip: rect(60px, 9999px, 10px, 0); }
+    40% { clip: rect(100px, 9999px, 50px, 0); }
+    60% { clip: rect(30px, 9999px, 90px, 0); }
+    80% { clip: rect(50px, 9999px, 20px, 0); }
+    100% { clip: rect(90px, 9999px, 40px, 0); }
+}
+
+.controls-container p {
+    font-size: 0.95rem;
+    letter-spacing: 5px;
+    color: #666;
+    margin-bottom: 3.5rem;
+    text-transform: uppercase;
+}
+
+.audio-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.btn {
+    background: rgba(0,0,0,0.5);
+    color: var(--text-color);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 2px;
+}
+
+.btn:hover:not(.disabled) {
+    background: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+.btn.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: #333;
+    color: #444;
+}
+
+.track-info {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--accent2);
+    word-break: break-all;
+    letter-spacing: 1px;
+}

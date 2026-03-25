@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revbyt Interactive</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Import mapping for Three.js ES Modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="ui-layer">
+        <header>
+            <div class="logo">RudraPanchal@founder<span class="blink">_</span></div>
+            <div class="status">SYS: OFFLINE</div>
+        </header>
+
+        <main class="controls-container">
+            <h1 class="glitch" data-text="Revbyt Interactive v1">Revbyt Interactive v1</h1>
+            <p>RESPONSE</p>
+            
+            <div class="audio-controls">
+                <button id="play-btn" class="btn">[ ESTABLISH_UPLINK ]</button>
+            </div>
+            <div id="track-name" class="track-info">AWAITING CONNECTION...</div>
+        </main>
+
+        <footer>
+            <div>[ LABORATORY: EXPERIMENTAL WEBGL ]</div>
+            <div>SPEED: <span id="speed-readout" class="blink">1.00x</span></div>
+        </footer>
+    </div>
+    
+    <audio id="audio-element" style="display: none;" crossorigin="anonymous"></audio>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
